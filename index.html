@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة We1Code التعليمية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-layout">
+
+  <aside class="sidebar">
+    <div>
+      <div class="brand-box">
+        <div class="logo">We<span>1</span>Code</div>
+        <span class="sub-logo">تانية بكالوريا • برمجة و AI</span>
+      </div>
+
+      <ul class="menu">
+        <li id="nav-home" class="active" onclick="showTab('home')">
+          <span>⊞</span> الرئيسية
+        </li>
+        <li id="nav-my-courses" onclick="showTab('my-courses')">
+          <span>🔖</span> كورساتي
+        </li>
+        <li id="nav-platform-courses" onclick="showTab('platform-courses')">
+          <span>📚</span> كورسات المنصة
+        </li>
+        <li id="nav-lab" onclick="showTab('lab')">
+          <span>{ }</span> We1Code Lab
+        </li>
+        <li class="admin-item" onclick="openAdmin()">
+          <span>🔒</span> إضافة كورس أو محاضرة
+        </li>
+      </ul>
+    </div>
+
+    <button class="logout-btn" onclick="alert('ميزة تسجيل الخروج سيتم تجهيزها لاحقاً')">
+      تسجيل الخروج 🚪
+    </button>
+  </aside>
+
+  <main class="content">
+
+    <header class="top-header">
+      <div class="user-tools">
+        <span class="balance">0 جنيه 💳</span>
+        <span class="notif">🔔</span>
+      </div>
+
+      <div class="news-bar">
+        🔔 إعلانات المنصة: جميع كورسات تانية بكالوريا (برمجة وذكاء اصطناعي) متاحة للاشتراك المجاني الآن!
+      </div>
+    </header>
+
+    <div id="tab-home" class="tab-pane active">
+
+      <div class="green-tabs">
+        <div class="g-tab">الفيديوهات المحفوظة</div>
+        <div class="g-tab">كورساتك الحالية (<span id="enrolled-count">0</span>)</div>
+        <div class="g-tab">كورسات مكتملة</div>
+      </div>
+
+      <div class="stats-row">
+
+        <div class="progress-box">
+          <h4>تقدمك</h4>
+          <div class="big-percent" id="progress-val">0 %</div>
+          <div class="bar-track">
+            <div class="bar-fill" id="progress-bar" style="width:0%"></div>
+          </div>
+          <p>مقياس لكمية الدروس المشترك بها في كورساتك الحالية</p>
+        </div>
+
+        <div class="chart-box">
+          <div class="legend">
+            <span><i class="c-dot green"></i> الأسبوع الحالي</span>
+            <span><i class="c-dot purple"></i> الأسبوع الماضي</span>
+          </div>
+
+          <div class="chart-grid">
+            <div class="y-labels">
+              <span>100</span><span>80</span><span>60</span>
+              <span>40</span><span>20</span><span>0</span>
+            </div>
+            <div class="grid-lines"></div>
+          </div>
+
+          <div class="x-labels">
+            <span>الثلاثاء</span><span>الإثنين</span>
+            <span>الأحد</span><span>السبت</span>
+            <span>الجمعة</span><span>الخميس</span>
+            <span>الأربعاء</span>
+          </div>
+
+          <p class="chart-hint">
+            اشترك في أول كورس علشان نقدر نعرضلك بيانات نشاطك التعليمية بشكل دقيق!
+          </p>
+        </div>
+
+      </div>
+
+      <h3 class="block-title">الكورسات اللي مشترك فيها</h3>
+      <div class="courses-row" id="home-enrolled-list"></div>
+    </div>
+
+    <div id="tab-my-courses" class="tab-pane">
+      <h3 class="block-title">🔖 كورساتي (الكورسات التي قمت بالاشتراك فيها)</h3>
+      <div class="courses-row" id="my-courses-list"></div>
+    </div>
+
+    <div id="tab-platform-courses" class="tab-pane">
+      <h3 class="block-title">📚 جميع كورسات المنصة المتاحة</h3>
+      <div class="courses-row" id="platform-courses-list"></div>
+    </div>
+
+    <div id="tab-lab" class="tab-pane">
+      <h3 class="block-title">We1Code Lab - جرب الكود بنفسك</h3>
+
+      <div class="lab-container">
+        <textarea id="code-editor"><h2>أهلاً بك في We1Code Lab</h2>
+<p style="color:#009966;">اكتب كود HTML أو جرب أمثلة البرمجة هنا!</p></textarea>
+
+        <button class="green-btn" onclick="runCode()">تشغيل الكود ▶</button>
+        <iframe id="code-preview" title="معاينة الكود"></iframe>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- نافذة الدرس -->
+<div id="lesson-modal" class="modal">
+  <div class="modal-card large">
+    <span class="close-btn" onclick="closeModal('lesson-modal')">&times;</span>
+    <h3 id="modal-title"></h3>
+    <p id="modal-desc" style="color:#64748b;margin-bottom:10px;"></p>
+    <div id="video-box"></div>
+    <a id="pdf-btn" href="#" target="_blank" rel="noopener" class="green-btn" style="margin-top:15px;">
+      📄 فتح / تحميل الملزمة (PDF)
+    </a>
+  </div>
+</div>
+
+<!-- لوحة الإدارة -->
+<div id="admin-modal" class="modal">
+  <div class="modal-card">
+    <span class="close-btn" onclick="closeModal('admin-modal')">&times;</span>
+
+    <div id="pass-screen">
+      <h3>🔒 لوحة إدارة المحتوى</h3>
+      <p style="font-size:.9rem;color:#64748b;margin:10px 0;">
+        اكتب كلمة المرور:
+      </p>
+      <input type="password" id="admin-pass" placeholder="كلمة المرور" class="input-field">
+      <button class="green-btn full" onclick="checkAdminPass()">دخول</button>
+      <p id="pass-error" style="color:red;font-size:.85rem;margin-top:8px;"></p>
+    </div>
+
+    <div id="upload-screen" style="display:none;">
+      <h3>➕ إضافة كورس أو محاضرة جديدة</h3>
+
+      <input type="text" id="c-title"
+        placeholder="اسم الكورس" class="input-field">
+
+      <input type="text" id="c-badge"
+        placeholder="التصنيف" value="مجاناً" class="input-field">
+
+      <input type="text" id="c-video"
+        placeholder="Mux Playback ID أو رابط الفيديو"
+        class="input-field" dir="ltr">
+
+      <input type="text" id="c-pdf"
+        placeholder="رابط الملزمة PDF"
+        class="input-field" dir="ltr">
+
+      <textarea id="c-desc"
+        placeholder="وصف الدرس..."
+        class="input-field"></textarea>
+
+      <button class="green-btn full" onclick="saveCourse()">
+        نشر الكورس الآن 🚀
+      </button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
